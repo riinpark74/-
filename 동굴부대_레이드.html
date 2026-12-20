@@ -7,646 +7,426 @@
 <style>
 /*
   Three things this page could be:
-  1. A sunlit concrete Roblox parade ground (운동장) with bright green grass and blocky white/blue TDC pads.
-  2. A dark subterranean Cave Army (동굴부대) tactical bunker & gatehouse — deep basalt cave stone (#14171B) with glowing amber/olive tactical HUD, steel blast gate, hazard stripes, and blocky Roblox-inspired silhouettes.
-  3. A quiet olive-drab military dog-tag & service record ledger.
+  1. A sunlit concrete Roblox parade ground with green grass and white/blue TDC pads.
+  2. A dark subterranean Cave Army (동굴부대) free-roam tactical world — deep basalt cave stone (#12151A) with a real 2D open map (Gate, Toilet Secret Tunnel, TDC Parade Ground Pads, HQ, Memorial Plaza), virtual joystick + WASD free movement.
+  3. A military service record ledger.
 
-  Choice: #2 (Subterranean Cave Army Bunker & Gatehouse).
-  Why: Fits "동굴부대 레이드 · 로블록스 동굴부대 추모 복각" directly — the cave tunnel infiltration, the blast gate defense, the TDC pads, and a solemn memorial corner inside the bunker.
-  Ground: Deep cave basalt #14171B, bunker slate #1D2229, tactical olive #22C55E, raid crimson #EF4444, hazard amber #F59E0B.
+  Choice: #2 (Subterranean Cave Army Free-Roam World & Main Home).
+  Ground: Deep cave basalt #12151A, bunker slate #1C2128, hazard amber #F59E0B, raid crimson #EF4444, olive green #22C55E.
 */
 :root {
-  --bg: #14171B;
-  --surface: #1D2229;
-  --surface-2: #252C35;
-  --border: #323B47;
+  --bg: #12151A;
+  --surface: #1C2128;
+  --surface-2: #252C36;
+  --border: #333D4B;
   --text: #F1F5F9;
   --muted: #94A3B8;
   --amber: #F59E0B;
-  --amber-dim: rgba(245, 158, 11, 0.16);
   --red: #EF4444;
-  --red-dim: rgba(239, 68, 68, 0.18);
   --green: #22C55E;
-  --green-dim: rgba(34, 197, 94, 0.16);
   --blue: #38BDF8;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
-
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
 html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  min-height: 100dvh;
-  overflow-x: hidden;
+  height: 100dvh; width: 100%;
+  overflow: hidden;
   user-select: none;
 }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
 
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 12px 14px calc(20px + var(--safe-b));
+/* MAIN HOME */
+#homeScreen {
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 18px 16px calc(28px + var(--safe-b));
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-/* Header */
-.topbar {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  background: radial-gradient(circle at 50% 0%, #1F2937 0%, #12151A 65%);
+}
+.home-inner {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: 18px;
+  padding: 20px 18px;
   position: relative;
   overflow: hidden;
 }
-.topbar::before {
+.hero-card::before {
   content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; height: 3px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--amber),
-    var(--amber) 10px,
-    #14171B 10px,
-    #14171B 20px
-  );
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(-45deg, var(--amber), var(--amber) 12px, #12151A 12px, #12151A 24px);
 }
-.title-box { min-width: 0; }
-.title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-h1 {
-  margin: 0;
-  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: #FFFFFF;
-}
-.memorial-pill {
-  font-size: 11px;
-  font-weight: 600;
+.pill {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
   color: var(--amber);
-  background: var(--amber-dim);
+  background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
+  padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 8px;
 }
-.rank-line {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.rank-badge {
-  color: var(--green);
-  font-weight: 700;
-}
-.mono {
-  font-family: 'JetBrains Mono', monospace;
-  font-variant-numeric: tabular-nums;
-}
-.sound-btn {
-  flex-shrink: 0;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 18px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-.sound-btn:active { transform: scale(0.95); }
-
-/* Mode Tabs */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.tab-btn {
-  min-height: 46px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 6px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.tab-btn span.ico { font-size: 16px; line-height: 1; }
-.tab-btn.active {
-  background: var(--surface-2);
-  color: #FFFFFF;
-  border-color: var(--amber);
-  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-}
-.tab-btn:active { transform: scale(0.97); }
-
-/* Main Grid for wide screens */
-.main-area {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media (min-width: 760px) {
-  .main-area {
-    grid-template-columns: 1.45fr 1fr;
-    align-items: start;
-  }
-}
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px;
-}
-
-/* Battle HUD */
-.hud-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.hud-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-.hud-label {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-.hud-val {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 15px;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-.bars {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.bar-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-.bar-name { width: 66px; color: var(--muted); flex-shrink: 0; font-weight: 600; }
-.bar-track {
-  flex: 1;
-  height: 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.bar-fill {
-  height: 100%;
-  transition: width 0.15s ease-out;
-}
-.bar-fill.hp { background: linear-gradient(90deg, #22C55E, #4ADE80); }
-.bar-fill.gate { background: linear-gradient(90deg, #EF4444, #F59E0B); }
-.bar-num { width: 58px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); }
-
-/* Canvas Battlefield */
-.canvas-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 11;
-  min-height: 240px;
-  background: #0E1115;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  touch-action: manipulation;
-}
-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: crosshair;
-}
-.overlay-msg {
-  position: absolute;
-  inset: 0;
-  background: rgba(14, 17, 21, 0.82);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px;
-  gap: 10px;
-}
-.overlay-msg.hidden { display: none; }
-.overlay-title {
-  font-family: 'Do Hyeon', sans-serif;
-  font-size: 24px;
-  color: #FFFFFF;
-}
-.overlay-sub {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-  max-width: 300px;
-}
-.primary-btn {
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 11px;
-  border: none;
-  background: var(--amber);
-  color: #111418;
-  font-family: 'Pretendard', sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.primary-btn.red { background: var(--red); color: #FFFFFF; }
-.primary-btn.green { background: var(--green); color: #0B140E; }
-.primary-btn:active { transform: scale(0.96); }
-
-/* Skill Bar */
-.skills {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-.skill-btn {
-  min-height: 52px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  position: relative;
-  overflow: hidden;
-}
-.skill-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.skill-btn:not(:disabled):active { transform: scale(0.96); }
-.skill-cd {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--amber);
-}
-
-/* TDC Exam */
-.tdc-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.tdc-q {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 15px;
-  line-height: 1.55;
-  font-weight: 600;
-}
-.tdc-pads {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-.pad-btn {
-  min-height: 50px;
-  border-radius: 11px;
-  border: 2px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  padding: 10px 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pad-btn:active { transform: scale(0.98); }
-.pad-btn.ok { border-color: var(--green); background: var(--green-dim); }
-.pad-btn.fail { border-color: var(--red); background: var(--red-dim); }
-.pad-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--amber);
-  flex-shrink: 0;
-}
-.tdc-feedback {
-  font-size: 13px;
-  line-height: 1.5;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  min-height: 44px;
-}
-
-/* Memorial & Log */
-.memorial-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.plaque {
-  background: linear-gradient(160deg, #1B2028, #12151A);
-  border: 1px solid #3E4856;
-  border-radius: 12px;
-  padding: 16px;
-  text-align: center;
-}
-.plaque h2 {
+.hero-card h1 {
   margin: 0 0 6px;
   font-family: 'Do Hyeon', sans-serif;
-  font-size: 20px;
-  font-weight: 400;
-  color: #FFFFFF;
+  font-size: 28px; font-weight: 400; color: #FFFFFF;
 }
-.plaque p {
-  margin: 0;
-  font-size: 13px;
+.hero-card p {
+  margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55;
+}
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-top: 14px;
+}
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.stat-box .lbl { font-size: 11px; color: var(--muted); }
+.stat-box .val { font-size: 16px; font-weight: 800; margin-top: 2px; color: #FFF; }
+
+.spawn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 540px) {
+  .spawn-grid { grid-template-columns: 1fr 1fr; }
+}
+.spawn-btn {
+  min-height: 82px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.spawn-btn:active { transform: scale(0.98); }
+.spawn-btn.raider { border-color: rgba(239, 68, 68, 0.55); }
+.spawn-btn.soldier { border-color: rgba(34, 197, 94, 0.55); }
+.spawn-btn.tdc { border-color: rgba(56, 189, 248, 0.55); }
+.spawn-btn.memorial { border-color: rgba(245, 158, 11, 0.55); }
+.spawn-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.spawn-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+.chronicle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 12.5px;
   color: var(--muted);
   line-height: 1.6;
 }
-.flower-btn {
+.chronicle strong { color: var(--text); }
+
+/* GAME SCREEN */
+#gameScreen {
+  position: relative;
   width: 100%;
-  min-height: 50px;
-  border-radius: 11px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  background: var(--amber-dim);
-  color: #FDE68A;
-  font-family: 'Pretendard', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
+  height: 100dvh;
+  background: #0D1014;
+  overflow: hidden;
 }
-.flower-btn:active { transform: scale(0.97); }
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-}
-.tl-item {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  line-height: 1.5;
-}
-.tl-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--amber);
-  margin-bottom: 2px;
+#world {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
 }
 
-.log-box {
-  background: var(--bg);
+/* Floating HUD */
+.hud-top {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.hud-card {
+  pointer-events: auto;
+  background: rgba(20, 23, 28, 0.86);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 8px 12px;
   font-size: 12px;
-  color: var(--muted);
-  max-height: 170px;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
-.log-line strong { color: var(--text); }
-.hidden { display: none !important; }
+.hud-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.team-tag {
+  font-weight: 800; padding: 2px 7px; border-radius: 6px; font-size: 11px;
+}
+.team-citizen { background: rgba(148, 163, 184, 0.2); color: #E2E8F0; }
+.team-raider { background: rgba(239, 68, 68, 0.25); color: #FCA5A5; }
+.team-soldier { background: rgba(34, 197, 94, 0.22); color: #86EFAC; }
+.hp-mini {
+  width: 96px; height: 8px; background: #0B0E12;
+  border-radius: 999px; overflow: hidden; border: 1px solid #334155;
+}
+.hp-mini > div { height: 100%; background: var(--green); transition: width 0.1s; }
+
+.hud-btns {
+  pointer-events: auto;
+  display: flex; gap: 6px;
+}
+.mini-btn {
+  min-height: 40px; min-width: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(28, 33, 40, 0.9);
+  color: var(--text);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer;
+}
+.mini-btn:active { transform: scale(0.95); }
+
+/* Zone Banner / Toast */
+.toast {
+  position: absolute;
+  top: 74px; left: 50%; transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--amber);
+  color: #FEF3C7;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* TDC Question Banner inside Map */
+.tdc-banner {
+  position: absolute;
+  top: 112px; left: 50%; transform: translateX(-50%);
+  width: min(92%, 440px);
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+.tdc-banner strong { color: var(--blue); }
+
+/* Bottom Controls: Joystick + Action Buttons */
+.controls-bottom {
+  position: absolute;
+  left: 14px; right: 14px;
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.joy-base {
+  pointer-events: auto;
+  width: 118px; height: 118px;
+  border-radius: 50%;
+  background: rgba(28, 33, 40, 0.65);
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  position: relative;
+  touch-action: none;
+}
+.joy-knob {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.85);
+  border: 2px solid #FFFBEB;
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.action-pad {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.act-row { display: flex; gap: 8px; }
+.act-btn {
+  min-width: 60px; min-height: 54px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(28, 33, 40, 0.88);
+  color: #FFF;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px; font-weight: 800;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.act-btn.fire {
+  background: rgba(239, 68, 68, 0.88);
+  border-color: #FCA5A5;
+  min-width: 76px; min-height: 64px;
+  font-size: 14px;
+}
+.act-btn.ctx {
+  background: rgba(245, 158, 11, 0.9);
+  border-color: #FDE68A;
+  color: #111418;
+}
+.act-btn:active { transform: scale(0.94); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="title-box">
-      <div class="title-row">
-        <h1>동굴부대 레이드</h1>
-        <span class="memorial-pill">추모 복각 · 2022–2026.12</span>
-      </div>
-      <div class="rank-line">
-        <span>계급: <span id="uiRank" class="rank-badge">이병</span></span>
-        <span>·</span>
-        <span>누적 처치 <span id="uiKills" class="mono">0</span></span>
-        <span>·</span>
-        <span>레이드 완승 <span id="uiClears" class="mono">0</span></span>
+
+<!-- MAIN HOME -->
+<section id="homeScreen">
+  <div class="home-inner">
+    <div class="hero-card">
+      <span class="pill">🕯️ 로블록스 동굴부대 추모 복각 · 2022–2026.12</span>
+      <h1>동굴부대 레이드</h1>
+      <p>메인 홈에서 팀을 고르고 동굴부대 오픈 맵을 자유롭게 돌아다니세요. 변기 비밀 통로를 뚫고 레이더가 되거나, 정문 게이트를 지키고, TDC 운동장 패드를 직접 밟아 진급할 수 있습니다.</p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="lbl">현재 계급</div>
+          <div class="val" id="homeRank" style="color:var(--green);">이병</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">누적 처치</div>
+          <div class="val mono" id="homeKills">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">추모 헌화</div>
+          <div class="val mono" id="homeFlowers">0송이</div>
+        </div>
       </div>
     </div>
-    <button id="soundBtn" class="sound-btn" type="button" aria-label="효과음 켜고 끄기">🔊</button>
-  </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="raider" type="button"><span class="ico">🚀</span><span>레이더 습격</span></button>
-    <button class="tab-btn" data-tab="guard" type="button"><span class="ico">🛡️</span><span>게이트 방어</span></button>
-    <button class="tab-btn" data-tab="tdc" type="button"><span class="ico">🔥</span><span>TDC 진급시험</span></button>
-    <button class="tab-btn" data-tab="memorial" type="button"><span class="ico">🕯️</span><span>추모 기록실</span></button>
-  </nav>
+    <div class="spawn-grid">
+      <button class="spawn-btn raider" data-spawn="citizen" type="button">
+        <span class="spawn-title">🚀 시민 · 레이더 침투</span>
+        <span class="spawn-desc">화장실 변기 비밀 통로로 침투해 군인을 사살하고 레이더로 변신하세요.</span>
+      </button>
+      <button class="spawn-btn soldier" data-spawn="soldier" type="button">
+        <span class="spawn-title">🪖 군인 · 게이트 경계</span>
+        <span class="spawn-desc">정문 게이트에서 시작해 침투한 레이더와 지명수배자를 막아내세요.</span>
+      </button>
+      <button class="spawn-btn tdc" data-spawn="tdc" type="button">
+        <span class="spawn-title">🔥 TDC 운동장 · 진급시험</span>
+        <span class="spawn-desc">교육사령부 운동장으로 이동해 알맞은 패드(A/B/C)를 직접 밟아 진급하세요.</span>
+      </button>
+      <button class="spawn-btn memorial" data-spawn="memorial" type="button">
+        <span class="spawn-title">🕯️ 추모비 광장 · 국화 헌화</span>
+        <span class="spawn-desc">2026년 12월 문을 닫은 동굴부대 추모비 앞으로 바로 이동합니다.</span>
+      </button>
+    </div>
 
-  <div class="main-area">
-    <!-- Left: Game / TDC / Memorial -->
-    <section class="panel" id="battlePanel">
-      <div class="hud-grid">
-        <div class="hud-box">
-          <div class="hud-label">현재 웨이브</div>
-          <div class="hud-val" id="uiWave">WAVE 1</div>
-        </div>
-        <div class="hud-box">
-          <div class="hud-label" id="uiModeLabel">작전 목표</div>
-          <div class="hud-val" id="uiScore">0 PT</div>
-        </div>
-        <div class="hud-box">
-          <div class="hud-label">최고 기록</div>
-          <div class="hud-val" id="uiBest">W1</div>
-        </div>
-      </div>
-
-      <div class="bars">
-        <div class="bar-row">
-          <span class="bar-name" id="bar1Label">내 체력</span>
-          <div class="bar-track"><div class="bar-fill hp" id="bar1Fill" style="width:100%"></div></div>
-          <span class="bar-num" id="bar1Num">100/100</span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-name" id="bar2Label">정문 게이트</span>
-          <div class="bar-track"><div class="bar-fill gate" id="bar2Fill" style="width:100%"></div></div>
-          <span class="bar-num" id="bar2Num">200/200</span>
-        </div>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="arena" width="640" height="440"></canvas>
-        <div class="overlay-msg" id="overlay">
-          <div class="overlay-title" id="ovTitle">🚀 레이더 침투 작전</div>
-          <div class="overlay-sub" id="ovSub">변기 비밀 통로를 뚫고 동굴부대에 침투했다! 적 군인을 터치해 사격하고 정문 게이트를 돌파하자.</div>
-          <button class="primary-btn red" id="startBtn" type="button">작전 개시</button>
-        </div>
-      </div>
-
-      <div class="skills">
-        <button class="skill-btn" id="sk1" type="button">
-          <span id="sk1Name">💣 수류탄 투척</span>
-          <span class="skill-cd" id="sk1Cd">준비됨</span>
-        </button>
-        <button class="skill-btn" id="sk2" type="button">
-          <span id="sk2Name">🛡️ 방탄 보급</span>
-          <span class="skill-cd" id="sk2Cd">준비됨</span>
-        </button>
-        <button class="skill-btn" id="sk3" type="button">
-          <span id="sk3Name">⚡ 연사 과부하</span>
-          <span class="skill-cd" id="sk3Cd">준비됨</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="panel hidden" id="tdcPanel">
-      <div class="tdc-card">
-        <div class="title-row">
-          <span style="font-weight:800;font-size:16px;">🔥 교육사령부(TDC) 운동장 진급 시험</span>
-          <span class="memorial-pill" id="tdcProgress">1 / 3 문항</span>
-        </div>
-        <div class="tdc-q" id="tdcQuestion">문제 불러오는 중...</div>
-        <div class="tdc-pads" id="tdcPads"></div>
-        <div class="tdc-feedback" id="tdcFeedback">알맞은 패드를 밟으세요. 다른 패드로 가면 사살당할 수 있습니다!</div>
-        <button class="primary-btn green" id="tdcNextBtn" type="button">새 진급 시험 시작</button>
-      </div>
-    </section>
-
-    <section class="panel hidden" id="memorialPanel">
-      <div class="memorial-box">
-        <div class="plaque">
-          <h2>🕯️ 로블록스 동굴부대 추모비</h2>
-          <p>2022년 버전 복귀부터 2026년 12월 서버 종료까지,<br>게이트를 지키던 군인들과 변기를 뚫고 침투하던 레이더들의 기억을 남깁니다.</p>
-        </div>
-        <button class="flower-btn" id="flowerBtn" type="button">🌼 국화 한 송이 올리기 (누적 <span id="uiFlowers" class="mono">0</span>송이)</button>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-date">2022 · CAVE ARMY</div>
-            변기 비밀 통로 레이더 침투, 운동장 TDC 패드 진급 시험, 게이트 검문으로 사랑받던 시절
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2025.08 ~ 2026.12.01 · 2022 버전 복각</div>
-            Caveful Games의 `cavearmy` 재개장 — 마지막 업데이트까지 이어진 부대 생활
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2026.12 · 서버 종료 및 통합</div>
-            개발자 이슈로 서버가 닫히고 논산부대와 통합되며 접속 불가 상태가 된 동굴부대를 미니앱으로 추모 복각
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right: Tactical Log & Rank Ladder -->
-    <aside class="panel">
-      <div style="font-weight:800;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-        <span>📡 작전 무전 기록</span>
-        <span class="mono" style="font-size:12px;color:var(--amber);" id="uiXp">XP 0</span>
-      </div>
-      <div class="log-box" id="logBox">
-        <div class="log-line"><strong>[무전]</strong> 동굴부대 추모 복각 서버에 접속했습니다.</div>
-      </div>
-
-      <div style="font-weight:800;font-size:14px;margin:14px 0 8px;">🎖️ 복무 기록 & 다음 진급</div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;line-height:1.6;">
-        <div>현재 계급: <strong id="sideRank" style="color:var(--green);">이병</strong></div>
-        <div>다음 계급: <strong id="sideNextRank">일병</strong> (<span id="sideNeedXp" class="mono">100</span> XP 필요)</div>
-        <div style="color:var(--muted);font-size:12px;margin-top:4px;">팁: 레이더 습격·게이트 방어에서 적을 처치하거나 TDC 진급 시험에 합격하면 빠르게 진급해요.</div>
-      </div>
-    </aside>
+    <div class="chronicle">
+      <strong>조작 방법</strong><br>
+      • 모바일: 왼쪽 조이스틱으로 자유 이동, 오른쪽 <strong>사격 / 수류탄 / 상호작용</strong> 버튼 (또는 화면 터치 사격)<br>
+      • PC: <strong>WASD / 방향키</strong>로 자유 이동, <strong>마우스 클릭</strong> 또는 <strong>Space</strong> 사격, <strong>E</strong> 상호작용
+    </div>
   </div>
-</div>
+</section>
+
+<!-- OPEN WORLD GAME -->
+<section id="gameScreen" class="hidden">
+  <canvas id="world"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="hud-row">
+        <span id="hudTeam" class="team-tag team-citizen">시민</span>
+        <strong id="hudRank">이병</strong>
+        <span class="mono" style="color:var(--amber);">XP <span id="hudXp">0</span></span>
+      </div>
+      <div class="hud-row">
+        <div class="hp-mini"><div id="hudHpBar" style="width:100%"></div></div>
+        <span class="mono" id="hudHpTxt">100/100</span>
+        <span style="color:var(--muted);">게이트 <span class="mono" id="hudGateTxt">100%</span></span>
+      </div>
+    </div>
+    <div class="hud-btns">
+      <button class="mini-btn" id="soundToggle" type="button">🔊</button>
+      <button class="mini-btn" id="backHomeBtn" type="button">🏠 메인홈</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <div class="tdc-banner hidden" id="tdcBanner"></div>
+
+  <div class="controls-bottom">
+    <div class="joy-base" id="joyBase">
+      <div class="joy-knob" id="joyKnob"></div>
+    </div>
+    <div class="action-pad">
+      <button class="act-btn ctx hidden" id="ctxBtn" type="button">상호작용</button>
+      <div class="act-row">
+        <button class="act-btn" id="nadeBtn" type="button">💣 투척</button>
+        <button class="act-btn fire" id="fireBtn" type="button">🔫 사격</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
 (() => {
   const RANKS = [
     { name: "이병", xp: 0 },
-    { name: "일병", xp: 100 },
-    { name: "상병", xp: 250 },
-    { name: "병장", xp: 450 },
-    { name: "하사", xp: 700 },
-    { name: "중사", xp: 1000 },
-    { name: "상사", xp: 1400 },
-    { name: "소위", xp: 1900 },
-    { name: "대위", xp: 2500 },
-    { name: "사령관", xp: 3300 }
+    { name: "일병", xp: 80 },
+    { name: "상병", xp: 200 },
+    { name: "병장", xp: 380 },
+    { name: "하사", xp: 600 },
+    { name: "중사", xp: 900 },
+    { name: "상사", xp: 1250 },
+    { name: "소위", xp: 1700 },
+    { name: "대위", xp: 2200 },
+    { name: "사령관", xp: 2900 }
   ];
 
-  // Read-only initial state from localStorage (do NOT overwrite on load)
   const store = {
     getInt(k, d = 0) {
       const v = parseInt(localStorage.getItem(k), 10);
       return Number.isFinite(v) ? v : d;
     },
-    set(k, v) {
-      localStorage.setItem(k, String(v));
-    }
+    set(k, v) { localStorage.setItem(k, String(v)); }
   };
 
   let xp = store.getInt("cave_xp", 0);
-  let totalKills = store.getInt("cave_kills", 0);
-  let totalClears = store.getInt("cave_clears", 0);
-  let bestWave = store.getInt("cave_best_wave", 1);
+  let kills = store.getInt("cave_kills", 0);
   let flowers = store.getInt("cave_flowers", 0);
   let soundOn = localStorage.getItem("cave_sound") !== "0";
 
-  // Audio
   let actx = null;
-  function beep(freq, dur = 0.06, type = "square", vol = 0.06) {
+  function beep(freq, dur = 0.06, type = "square", vol = 0.05) {
     if (!soundOn) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -655,521 +435,650 @@ canvas {
       if (actx.state === "suspended") actx.resume();
       const o = actx.createOscillator();
       const g = actx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(freq, actx.currentTime);
+      o.type = type; o.frequency.setValueAtTime(freq, actx.currentTime);
       g.gain.setValueAtTime(vol, actx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
-      o.connect(g);
-      g.connect(actx.destination);
-      o.start();
-      o.stop(actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + dur);
     } catch (_) {}
   }
 
-  const $ = id => document.getElementById(id);
-  const logBox = $("logBox");
-  function addLog(tag, msg) {
-    const div = document.createElement("div");
-    div.className = "log-line";
-    div.innerHTML = `<strong>[${tag}]</strong> ${msg}`;
-    logBox.prepend(div);
-    while (logBox.children.length > 25) logBox.removeChild(logBox.lastChild);
-  }
-
-  function getRankInfo(curXp) {
+  function rankOf(val) {
     let idx = 0;
-    for (let i = 0; i < RANKS.length; i++) {
-      if (curXp >= RANKS[i].xp) idx = i;
-    }
-    const next = RANKS[idx + 1] || null;
-    return { idx, cur: RANKS[idx], next };
+    for (let i = 0; i < RANKS.length; i++) if (val >= RANKS[i].xp) idx = i;
+    return { idx, name: RANKS[idx].name };
   }
 
-  function refreshHeader() {
-    const r = getRankInfo(xp);
-    $("uiRank").textContent = r.cur.name;
-    $("sideRank").textContent = r.cur.name;
-    $("uiKills").textContent = totalKills;
-    $("uiClears").textContent = totalClears;
-    $("uiBest").textContent = "W" + bestWave;
-    $("uiXp").textContent = "XP " + xp;
-    $("uiFlowers").textContent = flowers;
-    if (r.next) {
-      $("sideNextRank").textContent = r.next.name;
-      $("sideNeedXp").textContent = Math.max(0, r.next.xp - xp);
-    } else {
-      $("sideNextRank").textContent = "최고 계급";
-      $("sideNeedXp").textContent = "0";
-    }
-    $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  const $ = id => document.getElementById(id);
+
+  function refreshHomeStats() {
+    $("homeRank").textContent = rankOf(xp).name;
+    $("homeKills").textContent = kills;
+    $("homeFlowers").textContent = flowers + "송이";
+    $("soundToggle").textContent = soundOn ? "🔊" : "🔇";
   }
 
-  function grantXp(amount, reason) {
-    const before = getRankInfo(xp).idx;
-    xp += amount;
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+  }
+
+  function addXp(n, reason) {
+    const prev = rankOf(xp).idx;
+    xp += n;
     store.set("cave_xp", xp);
-    const after = getRankInfo(xp).idx;
-    if (after > before) {
-      addLog("진급", `축하합니다! <strong>${RANKS[after].name}</strong>(으)로 진급했습니다! (${reason})`);
-      beep(880, 0.14, "triangle", 0.09);
+    const next = rankOf(xp).idx;
+    if (next > prev) {
+      showToast(`🎖️ ${RANKS[next].name} 진급! (${reason})`);
+      beep(880, 0.14, "triangle", 0.08);
     }
-    refreshHeader();
   }
 
-  $("soundBtn").addEventListener("click", () => {
-    soundOn = !soundOn;
-    store.set("cave_sound", soundOn ? "1" : "0");
-    refreshHeader();
-  });
+  // WORLD DEFINITION (1600 x 1100)
+  const WORLD_W = 1600;
+  const WORLD_H = 1100;
 
-  // Tabs
-  let currentTab = "raider";
-  let mode = "raider"; // "raider" or "guard"
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTab = btn.dataset.tab;
-      $("battlePanel").classList.toggle("hidden", currentTab !== "raider" && currentTab !== "guard");
-      $("tdcPanel").classList.toggle("hidden", currentTab !== "tdc");
-      $("memorialPanel").classList.toggle("hidden", currentTab !== "memorial");
-      if (currentTab === "raider" || currentTab === "guard") {
-        stopBattle();
-        mode = currentTab;
-        setupModeOverlay();
-      } else if (currentTab === "tdc") {
-        stopBattle();
-      } else {
-        stopBattle();
-      }
-    });
-  });
+  // Walls / Obstacles
+  const WALLS = [
+    // Outer cave rock border
+    { x: 0, y: 0, w: 1600, h: 36 },
+    { x: 0, y: 1064, w: 1600, h: 36 },
+    { x: 0, y: 0, w: 36, h: 1100 },
+    { x: 1564, y: 0, w: 36, h: 1100 },
+    // Main Gate Wall (vertical divider at x=540 with gap for Gate at y=440..620)
+    { x: 540, y: 36, w: 32, h: 404 },
+    { x: 540, y: 620, w: 32, h: 444 },
+    // HQ Building walls
+    { x: 1120, y: 120, w: 320, h: 26 },
+    { x: 1120, y: 120, w: 26, h: 180 },
+    { x: 1414, y: 120, w: 26, h: 180 },
+    // Toilet / Secret Tunnel wall
+    { x: 110, y: 740, w: 220, h: 24 },
+    { x: 306, y: 740, w: 24, h: 180 }
+  ];
 
-  // Canvas Battle Engine
-  const canvas = $("arena");
-  const ctx = canvas.getContext("2d");
-  let rafId = null;
-  let running = false;
-  let wave = 1;
-  let score = 0;
-  let playerHp = 100;
-  let playerMaxHp = 100;
-  let gateHp = 220;
-  let gateMaxHp = 220;
-  let enemies = [];
+  const ZONES = [
+    { x: 70, y: 780, w: 220, h: 230, name: "🚽 화장실 · 변기 통로", color: "rgba(148,163,184,0.12)" },
+    { x: 580, y: 390, w: 240, h: 280, name: "🚧 정문 게이트 구역", color: "rgba(245,158,11,0.10)" },
+    { x: 650, y: 720, w: 450, h: 300, name: "🔥 TDC 교육사령부 운동장", color: "rgba(34,197,94,0.12)" },
+    { x: 1146, y: 146, w: 268, h: 220, name: "🏛️ 사령부 · 육군본부", color: "rgba(56,189,248,0.12)" },
+    { x: 1160, y: 680, w: 280, h: 260, name: "🕯️ 동굴부대 추모비 광장", color: "rgba(245,158,11,0.12)" }
+  ];
+
+  // Interactive spots
+  const TOILET_SPOT = { x: 185, y: 895, r: 34 };
+  const TUNNEL_EXIT = { x: 640, y: 520 };
+  const MEMORIAL_SPOT = { x: 1300, y: 810, r: 42 };
+  const GATE_RECT = { x: 540, y: 440, w: 32, h: 180 };
+  const SUPPLY_SPOT = { x: 1280, y: 245, r: 34 };
+
+  // TDC Pads on Parade Ground
+  const TDC_PADS = [
+    { label: "PAD A", x: 740, y: 870, w: 96, h: 72, idx: 0 },
+    { label: "PAD B", x: 875, y: 870, w: 96, h: 72, idx: 1 },
+    { label: "PAD C", x: 1010, y: 870, w: 96, h: 72, idx: 2 }
+  ];
+
+  const TDC_QS = [
+    { q: "TDC 진급 시험은 어디서 볼까?", opts: ["A: 운동장 패드", "B: 변기 통로", "C: 게이트 밖"], ans: 0 },
+    { q: "시민이 군인을 처치 후 재스폰하면?", opts: ["A: 사령관", "B: 레이더", "C: 교관"], ans: 1 },
+    { q: "부대를 나갔다 다시 들어오면 계급은?", opts: ["A: 유지됨", "B: 2배 상승", "C: 초기화됨"], ans: 2 }
+  ];
+  let tdcQIdx = 0;
+  let tdcCooldown = 0;
+
+  // Player & World State
+  let player = { x: 250, y: 530, r: 16, hp: 100, maxHp: 100, team: "citizen", dirX: 1, dirY: 0, fireCd: 0, nadeCd: 0 };
+  let gate = { hp: 300, maxHp: 300, open: false };
+  let npcs = [];
   let bullets = [];
   let particles = [];
-  let spawnTimer = 0;
-  let waveKills = 0;
-  let waveNeed = 6;
-  let rapidUntil = 0;
-  let cd = { sk1: 0, sk2: 0, sk3: 0 };
+  let keys = {};
+  let joyVec = { x: 0, y: 0 };
+  let rafId = null;
+  let running = false;
   let lastTs = 0;
+  let cam = { x: 0, y: 0 };
 
-  function setupModeOverlay() {
-    $("overlay").classList.remove("hidden");
-    if (mode === "raider") {
-      $("ovTitle").textContent = "🚀 레이더 침투 작전";
-      $("ovSub").textContent = "변기 비밀 통로를 뚫고 동굴부대에 침투했다! 적 군인을 터치해 처치하고 웨이브마다 정문 게이트를 돌파하자.";
-      $("startBtn").textContent = "레이드 개시";
-      $("startBtn").className = "primary-btn red";
-      $("bar1Label").textContent = "레이더 HP";
-      $("bar2Label").textContent = "정문 게이트";
-      $("sk1Name").textContent = "💣 수류탄 투척";
-      $("sk2Name").textContent = "🛡️ 방탄 보급";
-      $("sk3Name").textContent = "⚡ 연사 과부하";
-    } else {
-      $("ovTitle").textContent = "🛡️ 정문 게이트 방어";
-      $("ovSub").textContent = "동굴 터널에서 레이더와 지명수배자가 몰려온다! 터치로 사살하고 게이트를 끝까지 지켜내자.";
-      $("startBtn").textContent = "방어 개시";
-      $("startBtn").className = "primary-btn green";
-      $("bar1Label").textContent = "군인 HP";
-      $("bar2Label").textContent = "게이트 내구";
-      $("sk1Name").textContent = "💣 지원 포격";
-      $("sk2Name").textContent = "🔧 게이트 수리";
-      $("sk3Name").textContent = "⚡ 집중 사격";
-    }
-    updateBars();
-    drawStaticScene();
+  const canvas = $("world");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+
+  function spawnNpcs() {
+    npcs = [
+      { x: 650, y: 470, r: 15, hp: 60, maxHp: 60, team: "soldier", name: "게이트 경비병", homeX: 650, homeY: 470, cd: 1 },
+      { x: 670, y: 580, r: 15, hp: 70, maxHp: 70, team: "soldier", name: "부사관", homeX: 670, homeY: 580, cd: 1.2 },
+      { x: 1280, y: 310, r: 18, hp: 130, maxHp: 130, team: "soldier", name: "사령부 대위", homeX: 1280, homeY: 310, cd: 0.9 },
+      { x: 350, y: 420, r: 15, hp: 55, maxHp: 55, team: "raider", name: "침투 레이더", homeX: 350, homeY: 420, cd: 1.1 },
+      { x: 430, y: 630, r: 15, hp: 55, maxHp: 55, team: "raider", name: "지명수배자", homeX: 430, homeY: 630, cd: 1.1 }
+    ];
   }
 
-  function updateBars() {
-    $("uiWave").textContent = "WAVE " + wave;
-    $("uiScore").textContent = score + " PT";
-    $("bar1Fill").style.width = Math.max(0, (playerHp / playerMaxHp) * 100) + "%";
-    $("bar1Num").textContent = `${Math.max(0, Math.ceil(playerHp))}/${playerMaxHp}`;
-    $("bar2Fill").style.width = Math.max(0, (gateHp / gateMaxHp) * 100) + "%";
-    $("bar2Num").textContent = `${Math.max(0, Math.ceil(gateHp))}/${gateMaxHp}`;
-  }
+  function enterWorld(spawnType) {
+    $("homeScreen").classList.add("hidden");
+    $("gameScreen").classList.remove("hidden");
+    resizeCanvas();
 
-  function stopBattle() {
-    running = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = null;
-  }
-
-  function startBattle() {
-    stopBattle();
-    wave = 1;
-    score = 0;
-    const rankBonus = getRankInfo(xp).idx * 10;
-    playerMaxHp = 100 + rankBonus;
-    playerHp = playerMaxHp;
-    gateMaxHp = mode === "raider" ? 200 : 250;
-    gateHp = gateMaxHp;
-    enemies = [];
+    const bonus = rankOf(xp).idx * 10;
+    player.maxHp = 100 + bonus;
+    player.hp = player.maxHp;
+    player.fireCd = 0;
+    player.nadeCd = 0;
+    gate.hp = gate.maxHp;
+    gate.open = false;
     bullets = [];
     particles = [];
-    spawnTimer = 0.4;
-    waveKills = 0;
-    waveNeed = 6;
-    rapidUntil = 0;
-    cd = { sk1: 0, sk2: 0, sk3: 0 };
+    spawnNpcs();
+
+    if (spawnType === "citizen") {
+      player.team = "citizen";
+      player.x = 240; player.y = 895;
+      showToast("🚽 변기 비밀 통로를 뚫고 군인을 사살하면 레이더가 됩니다!");
+    } else if (spawnType === "soldier") {
+      player.team = "soldier";
+      player.x = 690; player.y = 530;
+      showToast("🪖 정문 게이트 경계 시작! 레이더를 막아내세요.");
+    } else if (spawnType === "tdc") {
+      player.team = "soldier";
+      player.x = 880; player.y = 770;
+      showToast("🔥 TDC 운동장! 알맞은 패드 위로 직접 걸어가 밟으세요.");
+    } else if (spawnType === "memorial") {
+      player.team = "citizen";
+      player.x = 1300; player.y = 900;
+      showToast("🕯️ 동굴부대 추모비 앞입니다. 다가가서 국화를 올려 보세요.");
+    }
+
     running = true;
-    $("overlay").classList.add("hidden");
-    addLog(mode === "raider" ? "침투" : "방어", `${mode === "raider" ? "변기 비밀 통로 돌파!" : "정문 게이트 경계 시작!"} (최대 HP ${playerMaxHp})`);
-    updateBars();
     lastTs = performance.now();
+    if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   }
 
-  $("startBtn").addEventListener("click", startBattle);
+  document.querySelectorAll(".spawn-btn").forEach(btn => {
+    btn.addEventListener("click", () => enterWorld(btn.dataset.spawn));
+  });
 
-  function spawnEnemy() {
-    const isBoss = wave % 3 === 0 && waveKills >= waveNeed - 1 && !enemies.some(e => e.boss);
-    const y = 90 + Math.random() * 270;
-    if (mode === "raider") {
-      // Soldiers defending from right gate toward left
-      enemies.push({
-        x: 560,
-        y,
-        hp: isBoss ? 140 + wave * 25 : 34 + wave * 8,
-        maxHp: isBoss ? 140 + wave * 25 : 34 + wave * 8,
-        speed: isBoss ? 22 : 34 + Math.random() * 18,
-        atkCd: 1.2 + Math.random(),
-        boss: isBoss,
-        label: isBoss ? "사령부 대위" : (Math.random() < 0.3 ? "부사관" : "경비병"),
-        color: isBoss ? "#F59E0B" : "#4ADE80"
-      });
-    } else {
-      // Raiders invading from left cave tunnel toward right gate
-      enemies.push({
-        x: 40,
-        y,
-        hp: isBoss ? 150 + wave * 25 : 32 + wave * 8,
-        maxHp: isBoss ? 150 + wave * 25 : 32 + wave * 8,
-        speed: isBoss ? 25 : 42 + Math.random() * 20,
-        atkCd: 1.1 + Math.random(),
-        boss: isBoss,
-        label: isBoss ? "레이드 대장" : (Math.random() < 0.35 ? "지명수배자" : "레이더"),
-        color: isBoss ? "#F43F5E" : "#EF4444"
-      });
-    }
+  $("backHomeBtn").addEventListener("click", () => {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    $("gameScreen").classList.add("hidden");
+    $("homeScreen").classList.remove("hidden");
+    refreshHomeStats();
+  });
+
+  $("soundToggle").addEventListener("click", () => {
+    soundOn = !soundOn;
+    store.set("cave_sound", soundOn ? "1" : "0");
+    $("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+  });
+
+  // Keyboard movement
+  window.addEventListener("keydown", e => {
+    keys[e.key.toLowerCase()] = true;
+    if (running && e.key === " ") { e.preventDefault(); shoot(player.dirX, player.dirY); }
+    if (running && e.key.toLowerCase() === "e") triggerContext();
+  });
+  window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+
+  // Virtual Joystick
+  const joyBase = $("joyBase");
+  const joyKnob = $("joyKnob");
+  let joyId = null;
+
+  function updateJoy(cx, cy) {
+    const r = joyBase.getBoundingClientRect();
+    const ox = r.left + r.width / 2;
+    const oy = r.top + r.height / 2;
+    let dx = cx - ox;
+    let dy = cy - oy;
+    const maxR = r.width / 2 - 14;
+    const d = Math.hypot(dx, dy);
+    if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+    joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    joyVec.x = d > 6 ? dx / maxR : 0;
+    joyVec.y = d > 6 ? dy / maxR : 0;
   }
 
-  function addParticles(x, y, color, count = 8) {
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const sp = 40 + Math.random() * 110;
-      particles.push({
-        x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
-        life: 0.35 + Math.random() * 0.25,
-        color
-      });
+  joyBase.addEventListener("pointerdown", e => {
+    joyId = e.pointerId;
+    joyBase.setPointerCapture(joyId);
+    updateJoy(e.clientX, e.clientY);
+  });
+  joyBase.addEventListener("pointermove", e => {
+    if (e.pointerId === joyId) updateJoy(e.clientX, e.clientY);
+  });
+  function resetJoy(e) {
+    if (e.pointerId === joyId) {
+      joyId = null;
+      joyVec.x = 0; joyVec.y = 0;
+      joyKnob.style.transform = "translate(-50%, -50%)";
     }
   }
+  joyBase.addEventListener("pointerup", resetJoy);
+  joyBase.addEventListener("pointercancel", resetJoy);
 
-  function fireAt(tx, ty) {
-    if (!running) return;
-    const ox = mode === "raider" ? 68 : 568;
-    const oy = 220;
-    const dx = tx - ox;
-    const dy = ty - oy;
+  // Shooting
+  function shoot(dx, dy) {
+    if (!running || player.fireCd > 0) return;
+    player.fireCd = 0.22;
     const len = Math.hypot(dx, dy) || 1;
-    const dmg = (24 + getRankInfo(xp).idx * 3) * (performance.now() < rapidUntil ? 1.8 : 1);
+    const dmg = 22 + rankOf(xp).idx * 3;
     bullets.push({
-      x: ox, y: oy,
-      vx: (dx / len) * 620,
-      vy: (dy / len) * 620,
+      x: player.x + (dx / len) * 18,
+      y: player.y + (dy / len) * 18,
+      vx: (dx / len) * 650,
+      vy: (dy / len) * 650,
+      fromTeam: player.team,
+      fromPlayer: true,
       dmg
     });
-    beep(520, 0.04, "square", 0.05);
+    beep(520, 0.04, "square", 0.04);
   }
 
   canvas.addEventListener("pointerdown", e => {
     if (!running) return;
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
-    fireAt(sx, sy);
-    if (performance.now() < rapidUntil) {
-      setTimeout(() => fireAt(sx + (Math.random() * 16 - 8), sy + (Math.random() * 16 - 8)), 70);
+    const wx = e.clientX - rect.left + cam.x;
+    const wy = e.clientY - rect.top + cam.y;
+    const dx = wx - player.x;
+    const dy = wy - player.y;
+    const len = Math.hypot(dx, dy) || 1;
+    player.dirX = dx / len; player.dirY = dy / len;
+    shoot(dx, dy);
+  });
+
+  $("fireBtn").addEventListener("click", () => {
+    // Auto-aim nearest hostile NPC within 360px, otherwise facing direction
+    let best = null, bestD = 360;
+    for (const n of npcs) {
+      if (isHostile(player.team, n.team)) {
+        const d = Math.hypot(n.x - player.x, n.y - player.y);
+        if (d < bestD) { bestD = d; best = n; }
+      }
+    }
+    if (best) shoot(best.x - player.x, best.y - player.y);
+    else shoot(player.dirX, player.dirY);
+  });
+
+  $("nadeBtn").addEventListener("click", () => {
+    if (!running || player.nadeCd > 0) return;
+    player.nadeCd = 5;
+    beep(170, 0.16, "sawtooth", 0.07);
+    const tx = player.x + player.dirX * 130;
+    const ty = player.y + player.dirY * 130;
+    addParticles(tx, ty, "#F59E0B", 18);
+    for (const n of npcs) {
+      if (Math.hypot(n.x - tx, n.y - ty) < 110 && isHostile(player.team, n.team)) {
+        n.hp -= 55;
+      }
+    }
+    if (player.team !== "soldier" && !gate.open && Math.hypot(556 - tx, 530 - ty) < 130) {
+      gate.hp = Math.max(0, gate.hp - 60);
+      if (gate.hp <= 0) { gate.open = true; showToast("💥 정문 게이트가 폭파되었습니다!"); }
     }
   });
 
-  // Skills
-  $("sk1").addEventListener("click", () => {
-    if (!running || cd.sk1 > 0) return;
-    cd.sk1 = 6;
-    beep(180, 0.16, "sawtooth", 0.08);
-    enemies.forEach(en => {
-      en.hp -= 55 + wave * 6;
-      addParticles(en.x, en.y, "#F59E0B", 10);
-    });
-    if (mode === "raider") gateHp = Math.max(0, gateHp - 35);
-    addLog("스킬", mode === "raider" ? "수류탄 투척! 적 전원 타격 + 게이트 35 피해" : "지원 포격 요청! 침투 적 전원 타격");
-  });
-
-  $("sk2").addEventListener("click", () => {
-    if (!running || cd.sk2 > 0) return;
-    cd.sk2 = 8;
-    beep(660, 0.1, "triangle", 0.07);
-    if (mode === "raider") {
-      playerHp = Math.min(playerMaxHp, playerHp + 35);
-      addLog("보급", "방탄복 보급 완료 (+35 HP)");
-    } else {
-      gateHp = Math.min(gateMaxHp, gateHp + 50);
-      playerHp = Math.min(playerMaxHp, playerHp + 20);
-      addLog("수리", "게이트 긴급 보수 (+50 내구, +20 HP)");
-    }
-    updateBars();
-  });
-
-  $("sk3").addEventListener("click", () => {
-    if (!running || cd.sk3 > 0) return;
-    cd.sk3 = 10;
-    rapidUntil = performance.now() + 4000;
-    beep(740, 0.08, "square", 0.07);
-    addLog("과부하", "4초간 연사 과부하 발동! 공격력 1.8배");
-  });
-
-  function endBattle(win) {
-    stopBattle();
-    $("overlay").classList.remove("hidden");
-    if (win) {
-      totalClears += 1;
-      store.set("cave_clears", totalClears);
-      grantXp(80, "작전 완승");
-      $("ovTitle").textContent = mode === "raider" ? "🏴‍☠️ 동굴부대 점령 성공!" : "🎖️ 정문 게이트 사수 완료!";
-      $("ovSub").textContent = `웨이브 ${wave}까지 돌파하며 ${score}점을 기록했습니다. (+80 XP)`;
-      $("startBtn").textContent = "다시 출격";
-    } else {
-      grantXp(20, "전투 참가");
-      $("ovTitle").textContent = "💀 작전 실패 (전사)";
-      $("ovSub").textContent = `웨이브 ${wave}에서 쓰러졌습니다. 점수 ${score}점 (+20 XP)`;
-      $("startBtn").textContent = "재도전";
-    }
-    refreshHeader();
+  function isHostile(a, b) {
+    if (a === "citizen") return false; // Citizens aren't attacked until they attack!
+    if (a === "raider" && b === "soldier") return true;
+    if (a === "soldier" && b === "raider") return true;
+    return false;
   }
+
+  function addParticles(x, y, color, count = 8) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 40 + Math.random() * 120;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.35 + Math.random() * 0.2, color });
+    }
+  }
+
+  function circleRectCollide(cx, cy, cr, r) {
+    const nx = Math.max(r.x, Math.min(cx, r.x + r.w));
+    const ny = Math.max(r.y, Math.min(cy, r.y + r.h));
+    return Math.hypot(cx - nx, cy - ny) < cr;
+  }
+
+  function moveWithWalls(ent, dx, dy) {
+    const walls = gate.open ? WALLS : [...WALLS, GATE_RECT];
+    ent.x += dx;
+    for (const w of walls) {
+      if (circleRectCollide(ent.x, ent.y, ent.r, w)) { ent.x -= dx; break; }
+    }
+    ent.y += dy;
+    for (const w of walls) {
+      if (circleRectCollide(ent.x, ent.y, ent.r, w)) { ent.y -= dy; break; }
+    }
+  }
+
+  // Context Action
+  let currentCtx = null;
+  function triggerContext() {
+    if (!currentCtx) return;
+    if (currentCtx === "toilet") {
+      player.x = TUNNEL_EXIT.x; player.y = TUNNEL_EXIT.y;
+      showToast("🕳️ 변기 비밀 통로로 기지 내부에 침투했습니다!");
+      beep(340, 0.12, "triangle", 0.06);
+    } else if (currentCtx === "gate") {
+      if (player.team === "soldier") {
+        gate.open = !gate.open;
+        if (!gate.open && gate.hp < gate.maxHp) gate.hp = gate.maxHp;
+        showToast(gate.open ? "🔓 정문 게이트를 열었습니다." : "🔒 정문 게이트를 닫고 수리했습니다.");
+      } else {
+        gate.hp = Math.max(0, gate.hp - 50);
+        addParticles(556, 530, "#F59E0B", 12);
+        if (gate.hp <= 0) { gate.open = true; showToast("💥 정문 게이트 강제 개방!"); }
+        else showToast("💥 게이트 타격! 남은 내구 " + gate.hp);
+      }
+    } else if (currentCtx === "memorial") {
+      flowers += 1;
+      store.set("cave_flowers", flowers);
+      showToast(`🌼 추모비에 국화 한 송이를 올렸습니다. (누적 ${flowers}송이)`);
+      beep(640, 0.1, "sine", 0.06);
+    } else if (currentCtx === "supply") {
+      player.hp = player.maxHp;
+      showToast("🛡️ 사령부 보급 완료! 체력이 모두 회복되었습니다.");
+      beep(720, 0.1, "triangle", 0.06);
+    }
+  }
+  $("ctxBtn").addEventListener("click", triggerContext);
 
   function loop(ts) {
     if (!running) return;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    // Cooldowns
-    ["sk1", "sk2", "sk3"].forEach(k => {
-      if (cd[k] > 0) cd[k] = Math.max(0, cd[k] - dt);
-      const btn = $(k);
-      const cdEl = $(k + "Cd");
-      btn.disabled = cd[k] > 0;
-      cdEl.textContent = cd[k] > 0 ? cd[k].toFixed(1) + "s" : "준비됨";
-    });
+    if (player.fireCd > 0) player.fireCd -= dt;
+    if (player.nadeCd > 0) player.nadeCd -= dt;
+    if (tdcCooldown > 0) tdcCooldown -= dt;
 
-    // Spawn
-    spawnTimer -= dt;
-    if (spawnTimer <= 0 && enemies.length < 7) {
-      spawnEnemy();
-      spawnTimer = Math.max(0.55, 1.5 - wave * 0.1);
+    $("nadeBtn").textContent = player.nadeCd > 0 ? `💣 ${player.nadeCd.toFixed(0)}s` : "💣 투척";
+
+    // Movement input
+    let mx = joyVec.x;
+    let my = joyVec.y;
+    if (keys["w"] || keys["arrowup"]) my -= 1;
+    if (keys["s"] || keys["arrowdown"]) my += 1;
+    if (keys["a"] || keys["arrowleft"]) mx -= 1;
+    if (keys["d"] || keys["arrowright"]) mx += 1;
+    const mlen = Math.hypot(mx, my);
+    if (mlen > 0.05) {
+      const sp = 235 * dt;
+      const nx = mx / Math.max(1, mlen);
+      const ny = my / Math.max(1, mlen);
+      player.dirX = nx; player.dirY = ny;
+      moveWithWalls(player, nx * sp, ny * sp);
     }
 
-    // Move bullets
-    for (let i = bullets.length - 1; i >= 0; i--) {
-      const b = bullets[i];
-      b.x += b.vx * dt;
-      b.y += b.vy * dt;
-      let hit = false;
-      for (const en of enemies) {
-        const r = en.boss ? 26 : 19;
-        if (Math.hypot(b.x - en.x, b.y - en.y) < r) {
-          en.hp -= b.dmg;
-          addParticles(b.x, b.y, "#FDE047", 5);
-          hit = true;
-          break;
+    // Context check
+    currentCtx = null;
+    const ctxBtn = $("ctxBtn");
+    if (Math.hypot(player.x - TOILET_SPOT.x, player.y - TOILET_SPOT.y) < 52) {
+      currentCtx = "toilet"; ctxBtn.textContent = "🚽 변기 뚫기";
+    } else if (Math.hypot(player.x - 556, player.y - 530) < 75) {
+      currentCtx = "gate"; ctxBtn.textContent = player.team === "soldier" ? "🚧 게이트 개폐" : "💥 게이트 파괴";
+    } else if (Math.hypot(player.x - MEMORIAL_SPOT.x, player.y - MEMORIAL_SPOT.y) < 64) {
+      currentCtx = "memorial"; ctxBtn.textContent = "🌼 국화 헌화";
+    } else if (Math.hypot(player.x - SUPPLY_SPOT.x, player.y - SUPPLY_SPOT.y) < 56) {
+      currentCtx = "supply"; ctxBtn.textContent = "🛡️ 체력 보급";
+    }
+    ctxBtn.classList.toggle("hidden", !currentCtx);
+
+    // TDC Parade Ground Quiz check
+    const inTdc = player.x > 650 && player.x < 1100 && player.y > 720 && player.y < 1020;
+    const tdcBanner = $("tdcBanner");
+    tdcBanner.classList.toggle("hidden", !inTdc);
+    if (inTdc) {
+      const q = TDC_QS[tdcQIdx];
+      tdcBanner.innerHTML = `<strong>[TDC 진급시험]</strong> ${q.q}<br>${q.opts.join(" · ")}`;
+      if (tdcCooldown <= 0) {
+        for (const pad of TDC_PADS) {
+          if (player.x > pad.x && player.x < pad.x + pad.w && player.y > pad.y && player.y < pad.y + pad.h) {
+            tdcCooldown = 2.0;
+            if (pad.idx === q.ans) {
+              addXp(50, "TDC 패드 정답");
+              showToast("✅ 정답 패드! +50 XP");
+              beep(760, 0.1, "triangle", 0.07);
+            } else {
+              player.hp -= 35;
+              addParticles(player.x, player.y, "#EF4444", 12);
+              showToast("💥 오답 패드! 교관에게 사살당했습니다 (-35 HP)");
+              beep(180, 0.14, "sawtooth", 0.08);
+            }
+            tdcQIdx = (tdcQIdx + 1) % TDC_QS.length;
+            break;
+          }
         }
       }
-      // Raider mode: hitting the right gate directly damages gate when close
-      if (!hit && mode === "raider" && b.x > 580) {
-        gateHp -= b.dmg * 0.45;
-        addParticles(b.x, b.y, "#F59E0B", 4);
-        hit = true;
-      }
-      if (hit || b.x < 0 || b.x > 640 || b.y < 0 || b.y > 440) {
-        bullets.splice(i, 1);
-      }
     }
 
-    // Move & attack enemies
-    for (let i = enemies.length - 1; i >= 0; i--) {
-      const en = enemies[i];
-      if (en.hp <= 0) {
-        addParticles(en.x, en.y, en.color, 14);
-        beep(280, 0.08, "triangle", 0.06);
-        score += en.boss ? 120 : 25;
-        totalKills += 1;
-        waveKills += 1;
-        store.set("cave_kills", totalKills);
-        if (mode === "raider") gateHp -= en.boss ? 45 : 14;
-        enemies.splice(i, 1);
+    // NPCs AI
+    for (let i = npcs.length - 1; i >= 0; i--) {
+      const n = npcs[i];
+      if (n.hp <= 0) {
+        addParticles(n.x, n.y, n.team === "soldier" ? "#22C55E" : "#EF4444", 14);
+        kills += 1;
+        store.set("cave_kills", kills);
+        if (player.team === "citizen" && n.team === "soldier") {
+          player.team = "raider";
+          showToast("🚀 군인을 사살하여 레이더(Raider)로 전환되었습니다!");
+        }
+        addXp(25, n.name + " 처치");
+        // Respawn NPC after short delay via reset
+        n.hp = n.maxHp;
+        n.x = n.homeX; n.y = n.homeY;
         continue;
       }
 
-      if (mode === "raider") {
-        if (en.x > 135) en.x -= en.speed * dt;
-        else {
-          en.atkCd -= dt;
-          if (en.atkCd <= 0) {
-            en.atkCd = 1.25;
-            playerHp -= en.boss ? 14 : 7;
-            addParticles(70, 220, "#EF4444", 6);
+      const dToPlayer = Math.hypot(player.x - n.x, player.y - n.y);
+      if (isHostile(n.team, player.team) && dToPlayer < 320) {
+        if (dToPlayer > 120) {
+          moveWithWalls(n, ((player.x - n.x) / dToPlayer) * 90 * dt, ((player.y - n.y) / dToPlayer) * 90 * dt);
+        }
+        n.cd -= dt;
+        if (n.cd <= 0) {
+          n.cd = 1.25;
+          bullets.push({
+            x: n.x, y: n.y,
+            vx: ((player.x - n.x) / dToPlayer) * 420,
+            vy: ((player.y - n.y) / dToPlayer) * 420,
+            fromTeam: n.team,
+            fromPlayer: false,
+            dmg: 8
+          });
+        }
+      }
+    }
+
+    // Bullets
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      let hit = false;
+
+      if (b.fromPlayer) {
+        for (const n of npcs) {
+          if (Math.hypot(b.x - n.x, b.y - n.y) < n.r + 4) {
+            n.hp -= b.dmg;
+            addParticles(b.x, b.y, "#FDE047", 5);
+            if (player.team === "citizen" && n.team === "soldier") {
+              player.team = "raider";
+              showToast("🚀 군인을 공격해 레이더가 되었습니다!");
+            }
+            hit = true; break;
           }
         }
       } else {
-        if (en.x < 535) en.x += en.speed * dt;
-        else {
-          en.atkCd -= dt;
-          if (en.atkCd <= 0) {
-            en.atkCd = 1.1;
-            gateHp -= en.boss ? 18 : 9;
-            playerHp -= 3;
-            addParticles(575, en.y, "#EF4444", 6);
+        if (Math.hypot(b.x - player.x, b.y - player.y) < player.r + 4) {
+          player.hp -= b.dmg;
+          addParticles(b.x, b.y, "#EF4444", 5);
+          hit = true;
+        }
+      }
+
+      if (!hit) {
+        const walls = gate.open ? WALLS : [...WALLS, GATE_RECT];
+        for (const w of walls) {
+          if (b.x > w.x && b.x < w.x + w.w && b.y > w.y && b.y < w.y + w.h) {
+            if (!gate.open && w === GATE_RECT && b.fromTeam !== "soldier") {
+              gate.hp = Math.max(0, gate.hp - b.dmg * 0.6);
+              if (gate.hp <= 0) { gate.open = true; showToast("💥 정문 게이트 돌파!"); }
+            }
+            hit = true; break;
           }
         }
       }
+
+      if (hit || b.x < 0 || b.x > WORLD_W || b.y < 0 || b.y > WORLD_H) bullets.splice(i, 1);
     }
 
     // Particles
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.life -= dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
       if (p.life <= 0) particles.splice(i, 1);
     }
 
-    // Wave progression
-    if (mode === "raider" && gateHp <= 0) {
-      if (wave >= 5) {
-        endBattle(true);
-        return;
+    // Player death -> respawn
+    if (player.hp <= 0) {
+      player.hp = player.maxHp;
+      if (player.team === "raider") {
+        player.x = 240; player.y = 895;
+        showToast("💀 전사하여 화장실 입구에서 재스폰했습니다.");
+      } else {
+        player.x = 690; player.y = 530;
+        showToast("💀 전사하여 정문 게이트에서 재스폰했습니다.");
       }
-      wave += 1;
-      if (wave > bestWave) { bestWave = wave; store.set("cave_best_wave", bestWave); }
-      gateMaxHp = 200 + wave * 45;
-      gateHp = gateMaxHp;
-      waveKills = 0;
-      waveNeed = 6 + wave * 2;
-      addLog("돌파", `정문 게이트 파괴! <strong>WAVE ${wave}</strong> 돌입!`);
-      grantXp(30, "게이트 돌파");
-    } else if (mode === "guard" && waveKills >= waveNeed) {
-      if (wave >= 5) {
-        endBattle(true);
-        return;
-      }
-      wave += 1;
-      if (wave > bestWave) { bestWave = wave; store.set("cave_best_wave", bestWave); }
-      waveKills = 0;
-      waveNeed = 6 + wave * 2;
-      addLog("방어", `습격 격퇴! <strong>WAVE ${wave}</strong> 경계 태세!`);
-      grantXp(30, "웨이브 방어");
     }
 
-    if (playerHp <= 0 || (mode === "guard" && gateHp <= 0)) {
-      endBattle(false);
-      return;
-    }
+    // Camera follow
+    cam.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
+    cam.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
 
-    updateBars();
-    drawScene();
+    // Update HUD
+    const tEl = $("hudTeam");
+    if (player.team === "raider") { tEl.textContent = "레이더"; tEl.className = "team-tag team-raider"; }
+    else if (player.team === "soldier") { tEl.textContent = "군인"; tEl.className = "team-tag team-soldier"; }
+    else { tEl.textContent = "시민"; tEl.className = "team-tag team-citizen"; }
+    $("hudRank").textContent = rankOf(xp).name;
+    $("hudXp").textContent = xp;
+    $("hudHpBar").style.width = Math.max(0, (player.hp / player.maxHp) * 100) + "%";
+    $("hudHpTxt").textContent = `${Math.max(0, Math.ceil(player.hp))}/${player.maxHp}`;
+    $("hudGateTxt").textContent = gate.open ? "개방됨" : Math.round((gate.hp / gate.maxHp) * 100) + "%";
+
+    drawWorld();
     rafId = requestAnimationFrame(loop);
   }
 
-  function drawStaticScene() {
-    drawScene();
-  }
+  function drawWorld() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(-cam.x, -cam.y);
 
-  function drawScene() {
-    ctx.clearRect(0, 0, 640, 440);
-    // Cave floor & walls
-    ctx.fillStyle = "#12161B";
-    ctx.fillRect(0, 0, 640, 440);
+    // Cave floor
+    ctx.fillStyle = "#12161C";
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-    // Subtle cave rock arches
-    ctx.fillStyle = "#1A2028";
-    ctx.fillRect(0, 0, 640, 58);
-    ctx.fillRect(0, 392, 640, 48);
-
-    // Tactical grid lines
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+    // Grid
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
     ctx.lineWidth = 1;
-    for (let x = 80; x < 640; x += 80) {
-      ctx.beginPath(); ctx.moveTo(x, 58); ctx.lineTo(x, 392); ctx.stroke();
-    }
+    for (let x = 0; x <= WORLD_W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke(); }
+    for (let y = 0; y <= WORLD_H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke(); }
 
-    // Left: Secret Tunnel / Toilet Vent
-    ctx.fillStyle = "#262E38";
-    ctx.fillRect(10, 150, 44, 140);
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "bold 11px Pretendard";
-    ctx.textAlign = "center";
-    ctx.fillText("비밀통로", 32, 142);
-
-    // Right: Cave Army Blast Gate
-    ctx.fillStyle = "#334155";
-    ctx.fillRect(580, 95, 46, 260);
-    ctx.fillStyle = "#F59E0B";
-    for (let y = 105; y < 345; y += 28) {
-      ctx.fillRect(580, y, 8, 14);
-    }
-    ctx.fillStyle = "#F1F5F9";
-    ctx.fillText("정문 게이트", 602, 86);
-
-    // Player avatar (Roblox blocky silhouette)
-    const px = mode === "raider" ? 68 : 558;
-    const py = 220;
-    ctx.fillStyle = mode === "raider" ? "#EF4444" : "#22C55E";
-    ctx.fillRect(px - 14, py - 16, 28, 32);
-    ctx.fillStyle = "#FDE68A";
-    ctx.fillRect(px - 10, py - 30, 20, 16);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillText(mode === "raider" ? "나(레이더)" : "나(군인)", px, py + 32);
-
-    // Enemies
-    for (const en of enemies) {
-      const sz = en.boss ? 20 : 14;
-      ctx.fillStyle = en.color;
-      ctx.fillRect(en.x - sz, en.y - sz, sz * 2, sz * 2);
-      ctx.fillStyle = "#FDE68A";
-      ctx.fillRect(en.x - sz * 0.7, en.y - sz - 12, sz * 1.4, 12);
-      // HP bar
-      ctx.fillStyle = "#0F172A";
-      ctx.fillRect(en.x - 18, en.y - sz - 20, 36, 5);
-      ctx.fillStyle = en.boss ? "#F59E0B" : "#EF4444";
-      ctx.fillRect(en.x - 18, en.y - sz - 20, 36 * Math.max(0, en.hp / en.maxHp), 5);
+    // Zones
+    ctx.font = "bold 13px Pretendard";
+    ctx.textAlign = "left";
+    for (const z of ZONES) {
+      ctx.fillStyle = z.color;
+      ctx.fillRect(z.x, z.y, z.w, z.h);
       ctx.fillStyle = "#CBD5E1";
-      ctx.font = "11px Pretendard";
-      ctx.fillText(en.label, en.x, en.y + sz + 14);
+      ctx.fillText(z.name, z.x + 12, z.y + 24);
     }
+
+    // TDC Pads
+    ctx.textAlign = "center";
+    for (const p of TDC_PADS) {
+      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = "#E0F2FE";
+      ctx.font = "bold 13px JetBrains Mono";
+      ctx.fillText(p.label, p.x + p.w / 2, p.y + p.h / 2 + 5);
+    }
+
+    // Toilet, Supply, Memorial markers
+    ctx.fillStyle = "#64748B";
+    ctx.beginPath(); ctx.arc(TOILET_SPOT.x, TOILET_SPOT.y, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFF"; ctx.font = "18px Pretendard";
+    ctx.fillText("🚽", TOILET_SPOT.x, TOILET_SPOT.y + 6);
+
+    ctx.fillStyle = "#1E3A8A";
+    ctx.beginPath(); ctx.arc(SUPPLY_SPOT.x, SUPPLY_SPOT.y, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText("🛡️", SUPPLY_SPOT.x, SUPPLY_SPOT.y + 6);
+
+    ctx.fillStyle = "#78350F";
+    ctx.fillRect(MEMORIAL_SPOT.x - 24, MEMORIAL_SPOT.y - 28, 48, 56);
+    ctx.fillStyle = "#FDE68A"; ctx.font = "20px Pretendard";
+    ctx.fillText("🕯️", MEMORIAL_SPOT.x, MEMORIAL_SPOT.y + 6);
+    ctx.font = "bold 11px Pretendard";
+    ctx.fillText("동굴부대 추모비", MEMORIAL_SPOT.x, MEMORIAL_SPOT.y + 42);
+
+    // Walls
+    ctx.fillStyle = "#2A323D";
+    for (const w of WALLS) ctx.fillRect(w.x, w.y, w.w, w.h);
+
+    // Gate
+    if (!gate.open) {
+      ctx.fillStyle = "#B45309";
+      ctx.fillRect(GATE_RECT.x, GATE_RECT.y, GATE_RECT.w, GATE_RECT.h);
+      ctx.fillStyle = "#F59E0B";
+      for (let y = GATE_RECT.y + 10; y < GATE_RECT.y + GATE_RECT.h - 10; y += 24) {
+        ctx.fillRect(GATE_RECT.x + 4, y, 24, 10);
+      }
+    }
+
+    // NPCs
+    for (const n of npcs) {
+      ctx.fillStyle = n.team === "soldier" ? "#22C55E" : "#EF4444";
+      ctx.fillRect(n.x - 14, n.y - 14, 28, 28);
+      ctx.fillStyle = "#FDE68A";
+      ctx.fillRect(n.x - 10, n.y - 26, 20, 12);
+      ctx.fillStyle = "#0F172A";
+      ctx.fillRect(n.x - 18, n.y - 34, 36, 5);
+      ctx.fillStyle = n.team === "soldier" ? "#4ADE80" : "#F87171";
+      ctx.fillRect(n.x - 18, n.y - 34, 36 * Math.max(0, n.hp / n.maxHp), 5);
+      ctx.fillStyle = "#E2E8F0"; ctx.font = "11px Pretendard";
+      ctx.fillText(n.name, n.x, n.y + 28);
+    }
+
+    // Player
+    ctx.fillStyle = player.team === "raider" ? "#EF4444" : (player.team === "soldier" ? "#22C55E" : "#94A3B8");
+    ctx.fillRect(player.x - 15, player.y - 15, 30, 30);
+    ctx.fillStyle = "#FEF08A";
+    ctx.fillRect(player.x - 11, player.y - 28, 22, 13);
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(player.x, player.y);
+    ctx.lineTo(player.x + player.dirX * 26, player.y + player.dirY * 26);
+    ctx.stroke();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 12px Pretendard";
+    ctx.fillText(`나 (${rankOf(xp).name})`, player.x, player.y + 30);
 
     // Bullets
     ctx.fillStyle = "#FDE047";
     for (const b of bullets) {
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill();
     }
 
     // Particles
@@ -1179,120 +1088,10 @@ canvas {
       ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
-  // TDC Exam
-  const TDC_QUESTIONS = [
-    {
-      q: "동굴부대에서 교육사령부(TDC)가 개최하는 진급 시험은 어디서 치를까?",
-      opts: ["운동장에 있는 알맞은 패드 위", "정문 게이트 밖 도로 한복판", "비밀 통로 변기 안"],
-      ans: 0,
-      ok: "정답! 운동장의 알맞은 패드 위로 가야 진급할 수 있습니다.",
-      fail: "오답! 다른 패드로 가면 사살당할 수 있으니 주의하세요!"
-    },
-    {
-      q: "시민 팀에서 군인을 사살하고 다시 스폰되면 어떤 팀으로 바뀔까?",
-      opts: ["육군본부 참모총장", "레이더(Raider)", "교육사령부 교관"],
-      ans: 1,
-      ok: "정답! 군인을 사살하고 재스폰하면 레이더로 전환됩니다.",
-      fail: "오답! 레이더(Raider) 팀으로 전환됩니다."
-    },
-    {
-      q: "동굴부대에서 나갔다 다시 들어오면 계급은 어떻게 될까?",
-      opts: ["부사관 계급 그대로 유지된다", "전역 처리되어 초기화된다", "무조건 사령관으로 승진한다"],
-      ans: 1,
-      ok: "정답! 나갔다 들어오면 전역 처리되어 계급이 초기화되었습니다.",
-      fail: "오답! 부대를 나갔다 돌아오면 계급은 유지되지 않고 초기화됩니다."
-    },
-    {
-      q: "군인의 기본 임무로 가장 알맞은 것은?",
-      opts: ["게이트를 지키고 지명수배자를 사살한다", "부대 탄약고를 먼저 폭파한다", "운동장 패드를 부순다"],
-      ans: 0,
-      ok: "정답! 진급해 게이트를 지키고 지명수배자와 레이더를 막는 것이 임무죠.",
-      fail: "오답! 게이트 수호와 지명수배자 사살이 기본 임무입니다."
-    }
-  ];
-
-  let tdcList = [];
-  let tdcIdx = 0;
-  let tdcScore = 0;
-  let tdcLocked = false;
-
-  function startTdc() {
-    tdcList = [...TDC_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 3);
-    tdcIdx = 0;
-    tdcScore = 0;
-    tdcLocked = false;
-    renderTdc();
-  }
-
-  function renderTdc() {
-    const item = tdcList[tdcIdx];
-    $("tdcProgress").textContent = `${tdcIdx + 1} / ${tdcList.length} 문항`;
-    $("tdcQuestion").textContent = item.q;
-    $("tdcFeedback").textContent = "알맞은 패드를 밟으세요. 다른 패드로 가면 사살당할 수 있습니다!";
-    $("tdcNextBtn").textContent = "새 진급 시험 시작";
-    const pads = $("tdcPads");
-    pads.innerHTML = "";
-    ["PAD A", "PAD B", "PAD C"].forEach((tag, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "pad-btn";
-      b.innerHTML = `<span class="pad-tag">${tag}</span><span>${item.opts[i]}</span>`;
-      b.addEventListener("click", () => {
-        if (tdcLocked) return;
-        tdcLocked = true;
-        if (i === item.ans) {
-          b.classList.add("ok");
-          tdcScore += 1;
-          $("tdcFeedback").textContent = "✅ " + item.ok;
-          beep(780, 0.1, "triangle", 0.08);
-        } else {
-          b.classList.add("fail");
-          pads.children[item.ans].classList.add("ok");
-          $("tdcFeedback").textContent = "💥 " + item.fail;
-          beep(190, 0.14, "sawtooth", 0.08);
-        }
-        if (tdcIdx < tdcList.length - 1) {
-          $("tdcNextBtn").textContent = "다음 패드로 이동 →";
-        } else {
-          const passed = tdcScore >= 2;
-          if (passed) {
-            grantXp(60, "TDC 진급 시험 합격");
-            addLog("TDC", `진급 시험 합격! (${tdcScore}/3 정답, +60 XP)`);
-          } else {
-            grantXp(15, "TDC 시험 참가");
-            addLog("TDC", `진급 시험 불합격 (${tdcScore}/3 정답, +15 XP)`);
-          }
-          $("tdcNextBtn").textContent = passed ? "🎉 합격! 다시 시험 보기" : "다시 시험 보기";
-        }
-      });
-      pads.appendChild(b);
-    });
-  }
-
-  $("tdcNextBtn").addEventListener("click", () => {
-    if (tdcLocked && tdcIdx < tdcList.length - 1) {
-      tdcIdx += 1;
-      tdcLocked = false;
-      renderTdc();
-    } else {
-      startTdc();
-    }
-  });
-
-  // Memorial Flower
-  $("flowerBtn").addEventListener("click", () => {
-    flowers += 1;
-    store.set("cave_flowers", flowers);
-    refreshHeader();
-    beep(620, 0.1, "sine", 0.06);
-    addLog("추모", `동굴부대 추모비에 국화 한 송이를 올렸습니다. (누적 ${flowers}송이)`);
-  });
-
-  refreshHeader();
-  setupModeOverlay();
-  startTdc();
+  refreshHomeStats();
 })();
 </script>
 </body>
